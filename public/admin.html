@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - ShopDD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .admin-container {
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .admin-header-custom {
+            background: #1a1a2e;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .back-btn {
+            background: #ff6b35;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+        .admin-table {
+            background: white;
+            border-radius: 15px;
+            overflow-x: auto;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        .btn-small {
+            padding: 5px 12px;
+            margin: 0 3px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-edit {
+            background: #f39c12;
+            color: white;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-add {
+            background: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #ff6b35;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #ff6b35;
+            color: white;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.open {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+        .save-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 4000;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header-custom">
+        <h2><i class="fas fa-user-shield"></i> Admin Panel - ShopDD</h2>
+        <a href="index.html" class="back-btn"><i class="fas fa-home"></i> Về trang chủ</a>
+    </div>
+
+    <div class="admin-container">
+        <!-- Thống kê -->
+        <div class="admin-stats">
+            <div class="stat-card">
+                <h3>📦 Tổng đơn hàng</h3>
+                <div class="number" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>💰 Doanh thu</h3>
+                <div class="number" id="totalRevenue">0đ</div>
+            </div>
+            <div class="stat-card">
+                <h3>⏳ Đơn chờ xử lý</h3>
+                <div class="number" id="pendingOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>🏸 Sản phẩm</h3>
+                <div class="number" id="totalProducts">0</div>
+            </div>
+        </div>
+
+        <!-- Quản lý sản phẩm -->
+        <div class="admin-table">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <h3><i class="fas fa-box"></i> Quản lý sản phẩm</h3>
+                <button class="btn-add" onclick="openAddProductModal()"><i class="fas fa-plus"></i> Thêm sản phẩm mới</button>
+            </div>
+            <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="filter-btn" data-product-filter="all">Tất cả</button>
+                <button class="filter-btn" data-product-filter="rackets">Vợt</button>
+                <button class="filter-btn" data-product-filter="shoes">Giày</button>
+                <button class="filter-btn" data-product-filter="bags">Túi/Balo</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table id="productsTable">
+                    <thead>
+                        <tr><th>ID</th><th>Hình ảnh</th><th>Tên sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th><th>Đã bán</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="productsList"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Quản lý đơn hàng -->
+        <div class="admin-table">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-list"></i> Danh sách đơn hàng</h3>
+            <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="filter-btn" data-status="all">Tất cả</button>
+                <button class="filter-btn" data-status="pending">⏳ Chờ xử lý</button>
+                <button class="filter-btn" data-status="paid">✅ Đã thanh toán</button>
+                <button class="filter-btn" data-status="shipped">🚚 Đang giao</button>
+                <button class="filter-btn" data-status="completed">🎉 Hoàn thành</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead><tr><th>Mã đơn</th><th>Ngày đặt</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                    <tbody id="ordersList"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa Sản Phẩm -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <h3 id="modalTitle">Thêm sản phẩm mới</h3>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <input type="hidden" id="productOldCategory">
+                <div class="input-group">
+                    <label>Tên sản phẩm:</label>
+                    <input type="text" id="prodName" required>
+                </div>
+                <div class="input-group">
+                    <label>Danh mục:</label>
+                    <select id="prodCategory" required>
+                        <option value="rackets">Vợt cầu lông</option>
+                        <option value="shoes">Giày cầu lông</option>
+                        <option value="bags">Túi/Balo</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Giá bán (đ):</label>
+                    <input type="number" id="prodPrice" required>
+                </div>
+                <div class="input-group">
+                    <label>Giá cũ (đ):</label>
+                    <input type="number" id="prodOldPrice">
+                </div>
+                <div class="input-group">
+                    <label>Thương hiệu:</label>
+                    <input type="text" id="prodBrand" required>
+                </div>
+                <div class="input-group">
+                    <label>Số lượng tồn kho:</label>
+                    <input type="number" id="prodStock" required>
+                </div>
+                <div class="input-group">
+                    <label>URL hình ảnh:</label>
+                    <input type="text" id="prodImage" placeholder="/images/ten_anh.jpg">
+                </div>
+                <div class="input-group">
+                    <label>Mô tả sản phẩm:</label>
+                    <textarea id="prodDescription" rows="3" placeholder="Mô tả chi tiết sản phẩm..."></textarea>
+                </div>
+                <button type="submit" class="save-btn">Lưu sản phẩm</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

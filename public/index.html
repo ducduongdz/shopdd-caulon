@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopDD - Vợt Cầu Lông Chính Hãng</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <h1>SHOP<span>DD</span></h1>
+                <p>Vợt Cầu Lông Shop</p>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm...">
+                <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-icons">
+                <div id="authButtons"></div>
+                <button class="icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu">
+        <ul>
+            <li><a href="#" class="active" data-category="all">TẤT CẢ</a></li>
+            <li><a href="#" data-category="rackets">VỢT CẦU LÔNG</a></li>
+            <li><a href="#" data-category="shoes">GIÀY CẦU LÔNG</a></li>
+            <li><a href="#" data-category="bags">TÚI/BALO</a></li>
+        </ul>
+    </nav>
+
+    <!-- Slider Banner Chuyên Nghiệp -->
+    <div class="slider-container">
+    <button class="prev-btn" onclick="prevSlide()">❮</button>
+    <div class="slider" id="slider">
+        <!-- Slide 1 -->
+        <div class="slide">
+            <img src="/images/banner1.jpg" alt="LI-NING BLADEX 800 POWER">
+            <div class="slide-content">
+                <h2>🔥 SẢN PHẨM MỚI VỀ 🔥</h2>
+                <h3>LI-NING BLADEX 800 POWER 2026</h3>
+                <p>Ưu đãi lên đến 20% - Giảm giá sốc</p>
+                <button onclick="scrollToProducts()">MUA NGAY</button>
+                </div>
+            </div>
+            <!-- Slide 2 - YONEX ASTROX 99 PRO -->
+            <div class="slide">
+            <img src="/images/banner2.jpg" alt="YONEX ASTROX 99 PRO">
+            <div class="slide-content">
+                <h2>🏆 YONEX ASTROX 99 PRO</h2>
+                <h3>Vợt signature Kento Momota</h3>
+                <p>Giảm giá 15% - Chỉ còn 3.590.000đ</p>
+                <button onclick="scrollToProducts()">MUA NGAY</button>
+                </div>
+            </div>
+            <!-- Slide 3 - YONEX NANOFLARE -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=1200&h=450&fit=crop" alt="Vợt cầu lông">
+                <div class="slide-content">
+                    <h2>⚡ YONEX NANOFLARE 1000Z</h2>
+                    <h3>Vợt nhanh nhất thế giới</h3>
+                    <p>Tốc độ - Uy lực - Chính xác tuyệt đối</p>
+                    <button onclick="scrollToProducts()">MUA NGAY</button>
+                </div>
+            </div>
+            <!-- Slide 4 - Giày cầu lông -->
+            <div class="slide">
+            <img src="/images/banner3.jpg" alt="Giày cầu lông">
+            <div class="slide-content">
+                <h2>👟 GIÀY CẦU LÔNG CAO CẤP</h2>
+                <h3>YONEX COMFORT Z3 MEN</h3>
+                <p>Êm chân - Chống trượt - Bền bỉ</p>
+                <button onclick="scrollToProducts()">MUA NGAY</button>
+                </div>
+            </div>
+            <!-- Slide 5 - Túi đựng vợt -->
+            <div class="slide">
+            <img src="/images/banner4.jpg" alt="Túi đựng vợt">
+            <div class="slide-content">
+                <h2>🎒 TÚI ĐỰNG VỢT CHUYÊN NGHIỆP</h2>
+                <h3>YONEX BA92312WX TOUR</h3>
+                <p>Đựng 6 vợt - Chống nước - Thời trang</p>
+                <button onclick="scrollToProducts()">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextSlide()">❯</button>
+        <div class="dots-container" id="dotsContainer"></div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">SẢN PHẨM NỔI BẬT</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="rackets">Vợt</button>
+            <button class="filter-btn" data-filter="shoes">Giày</button>
+            <button class="filter-btn" data-filter="bags">Túi/Balo</button>
+        </div>
+        <div class="product-grid" id="productGrid">
+            <div style="text-align: center; padding: 50px;">Đang tải sản phẩm...</div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Giỏ hàng của bạn</h3>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span id="cartTotal">0đ</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Thanh toán ngay</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModalBtn">&times;</span>
+            <h2 style="text-align: center;">Thanh toán qua QR Code</h2>
+            <div class="qr-code">
+                <img id="qrImage" src="" alt="QR Code" style="width: 200px; height: 200px; object-fit: contain; border-radius: 10px;">
+            </div>
+            <div class="bank-info">
+                <p><strong>🏦 Ngân hàng:</strong> LPBank</p>
+                <p><strong>💳 Số TK:</strong> 8887567979</p>
+                <p><strong>👤 Chủ TK:</strong> NGUYEN NGỌC DUC DUONG</p>
+                <p><strong>📝 Nội dung:</strong> <span id="transferContent"></span> 
+                    <button class="copy-btn" onclick="copyContent()">Sao chép</button>
+                </p>
+                <p><strong>💰 Số tiền:</strong> <span id="totalAmount"></span></p>
+            </div>
+
+            <div class="coupon-section">
+                <div class="coupon-input-group">
+                    <input type="text" id="couponCode" placeholder="Nhập mã giảm giá (ducduongdz, SHOPDD10)">
+                    <button id="applyCouponBtn">
+                        <i class="fas fa-tag"></i> Áp dụng
+                    </button>
+                </div>
+                <div class="coupon-info">
+                    <p>💰 Giảm giá: <span class="discount-amount" id="couponDiscount">0đ</span></p>
+                    <p>📦 Tạm tính: <span id="subTotal">0đ</span></p>
+                    <p>💵 <strong>Tổng thanh toán: <span class="final-total" id="finalTotal">0đ</span></strong></p>
+                </div>
+            </div>
+
+            <p style="text-align: center; color: #666; font-size: 14px; margin: 10px 0;">
+                Quét mã QR và chuyển khoản theo nội dung bên trên
+            </p>
+            <button class="checkout-btn" style="margin-top: 5px;" onclick="confirmPayment()">Xác nhận đã thanh toán</button>
+        </div>
+    </div>
+
+    <!-- Modal Chi Tiết Sản Phẩm -->
+    <div class="modal" id="productDetailModal">
+        <div class="modal-content" style="max-width: 1000px; max-height: 90vh; overflow-y: auto; padding: 0;">
+            <span class="close-modal" id="closeDetailModalBtn" style="position: absolute; right: 20px; top: 15px; z-index: 10; font-size: 28px; cursor: pointer;">&times;</span>
+            <div id="productDetailContent">
+                <div style="text-align: center; padding: 50px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 40px; color: #ff6b35;"></i>
+                    <p>Đang tải thông tin sản phẩm...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
