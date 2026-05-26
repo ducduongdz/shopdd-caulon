@@ -17,18 +17,226 @@ app.use(cookieParser());
 app.use(express.static('public'));
 
 // ============ HÀM ĐỌC/GHI DỮ LIỆU ============
+// Đọc dữ liệu từ file hoặc dùng dữ liệu mặc định
 function readJSON(file) {
     const filePath = path.join(__dirname, 'data', file);
-    if (!fs.existsSync(filePath)) {
-        fs.writeFileSync(filePath, JSON.stringify([]));
-        return [];
+    if (fs.existsSync(filePath)) {
+        try {
+            const data = fs.readFileSync(filePath, 'utf8');
+            return JSON.parse(data);
+        } catch(e) {
+            console.log('Lỗi đọc file, dùng dữ liệu mặc định');
+        }
     }
+    
+    // Dữ liệu mặc định nếu không đọc được file
+    if (file === 'products.json') {
+        return {
+            "rackets": [
+                {
+                    "id": 1,
+                    "name": "LI-NING BLADEX 800 POWER 2026",
+                    "price": 2890000,
+                    "oldPrice": 3590000,
+                    "brand": "Li-Ning",
+                    "stock": 15,
+                    "sold": 47,
+                    "image": "https://picsum.photos/id/200/400/300",
+                    "category": "rackets",
+                    "description": "Vợt công lực mạnh, đập cầu uy lực"
+                },
+                {
+                    "id": 2,
+                    "name": "LI-NING BLADEX 800 SPEED",
+                    "price": 2790000,
+                    "oldPrice": 3490000,
+                    "brand": "Li-Ning",
+                    "stock": 12,
+                    "sold": 38,
+                    "image": "https://picsum.photos/id/201/400/300",
+                    "category": "rackets",
+                    "description": "Vợt tốc độ, phản xạ nhanh"
+                },
+                {
+                    "id": 3,
+                    "name": "AXFORCE 60 NGŨ HÀNH TẾT 2026",
+                    "price": 3290000,
+                    "oldPrice": 3990000,
+                    "brand": "Li-Ning",
+                    "stock": 8,
+                    "sold": 23,
+                    "image": "https://picsum.photos/id/202/400/300",
+                    "category": "rackets",
+                    "description": "Phiên bản giới hạn Tết 2026"
+                },
+                {
+                    "id": 4,
+                    "name": "YONEX ASTROX 99 PRO",
+                    "price": 3590000,
+                    "oldPrice": 4290000,
+                    "brand": "Yonex",
+                    "stock": 10,
+                    "sold": 89,
+                    "image": "https://picsum.photos/id/203/400/300",
+                    "category": "rackets",
+                    "description": "Vợt signature của Kento Momota"
+                },
+                {
+                    "id": 5,
+                    "name": "YONEX NANOFLARE 1000Z",
+                    "price": 3890000,
+                    "oldPrice": 4590000,
+                    "brand": "Yonex",
+                    "stock": 7,
+                    "sold": 56,
+                    "image": "https://picsum.photos/id/204/400/300",
+                    "category": "rackets",
+                    "description": "Vợt nhanh nhất thế giới"
+                },
+                {
+                    "id": 6,
+                    "name": "VICTOR THRUSTER F",
+                    "price": 2490000,
+                    "oldPrice": 2990000,
+                    "brand": "Victor",
+                    "stock": 20,
+                    "sold": 34,
+                    "image": "https://picsum.photos/id/205/400/300",
+                    "category": "rackets",
+                    "description": "Vợt tấn công đa năng"
+                }
+            ],
+            "shoes": [
+                {
+                    "id": 7,
+                    "name": "YONEX COMFORT Z3 MEN",
+                    "price": 1890000,
+                    "oldPrice": 2390000,
+                    "brand": "Yonex",
+                    "stock": 25,
+                    "sold": 112,
+                    "image": "https://picsum.photos/id/206/400/300",
+                    "category": "shoes",
+                    "sizes": [39,40,41,42,43],
+                    "description": "Giày êm chân, chống trượt"
+                },
+                {
+                    "id": 8,
+                    "name": "LI-NING BADMINTON PRO",
+                    "price": 1690000,
+                    "oldPrice": 2190000,
+                    "brand": "Li-Ning",
+                    "stock": 18,
+                    "sold": 67,
+                    "image": "https://picsum.photos/id/207/400/300",
+                    "category": "shoes",
+                    "sizes": [38,39,40,41,42],
+                    "description": "Đế carbon, nhẹ và bền"
+                },
+                {
+                    "id": 9,
+                    "name": "VICTOR AERUS Z",
+                    "price": 1990000,
+                    "oldPrice": 2490000,
+                    "brand": "Victor",
+                    "stock": 12,
+                    "sold": 45,
+                    "image": "https://picsum.photos/id/208/400/300",
+                    "category": "shoes",
+                    "sizes": [40,41,42,43,44],
+                    "description": "Siêu nhẹ chỉ 250g"
+                },
+                {
+                    "id": 10,
+                    "name": "MIZUNO WAVE CLAW",
+                    "price": 1790000,
+                    "oldPrice": 2290000,
+                    "brand": "Mizuno",
+                    "stock": 22,
+                    "sold": 78,
+                    "image": "https://picsum.photos/id/209/400/300",
+                    "category": "shoes",
+                    "sizes": [39,40,41,42,43],
+                    "description": "Công nghệ Wave giảm sốc"
+                }
+            ],
+            "bags": [
+                {
+                    "id": 11,
+                    "name": "YONEX BA92312WX TOUR",
+                    "price": 890000,
+                    "oldPrice": 1190000,
+                    "brand": "Yonex",
+                    "stock": 30,
+                    "sold": 156,
+                    "image": "https://picsum.photos/id/210/400/300",
+                    "category": "bags",
+                    "description": "Túi 6 vợt, chống nước"
+                },
+                {
+                    "id": 12,
+                    "name": "LI-NING ABS233",
+                    "price": 790000,
+                    "oldPrice": 1090000,
+                    "brand": "Li-Ning",
+                    "stock": 25,
+                    "sold": 89,
+                    "image": "https://picsum.photos/id/211/400/300",
+                    "category": "bags",
+                    "description": "Túi đựng 3 vợt + giày"
+                },
+                {
+                    "id": 13,
+                    "name": "VICTOR BR3093 BAG",
+                    "price": 690000,
+                    "oldPrice": 890000,
+                    "brand": "Victor",
+                    "stock": 28,
+                    "sold": 67,
+                    "image": "https://picsum.photos/id/212/400/300",
+                    "category": "bags",
+                    "description": "Balo 2 ngăn tiện lợi"
+                },
+                {
+                    "id": 14,
+                    "name": "BALO YONEX 9320",
+                    "price": 590000,
+                    "oldPrice": 790000,
+                    "brand": "Yonex",
+                    "stock": 35,
+                    "sold": 123,
+                    "image": "https://picsum.photos/id/213/400/300",
+                    "category": "bags",
+                    "description": "Balo thời trang, nhẹ"
+                }
+            ]
+        };
+    }
+    
+    if (file === 'users.json') return [];
+    if (file === 'orders.json') return [];
+    if (file === 'coupons.json') return [
+        { "code": "ducduongdz", "discount": 5, "type": "percent", "minOrder": 0, "expires": "2026-12-31" },
+        { "code": "SHOPDD10", "discount": 10, "type": "percent", "minOrder": 500000, "expires": "2026-12-31" }
+    ];
+    
+    return [];
+}
     const data = fs.readFileSync(filePath, 'utf8');
     return JSON.parse(data);
-}
+
 
 function writeJSON(file, data) {
-    fs.writeFileSync(path.join(__dirname, 'data', file), JSON.stringify(data, null, 2));
+    try {
+        const filePath = path.join(__dirname, 'data', file);
+        const dir = path.dirname(filePath);
+        if (!fs.existsSync(dir)) {
+            fs.mkdirSync(dir, { recursive: true });
+        }
+        fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    } catch(e) {
+        console.log('Không thể ghi file:', file, e.message);
+    }
 }
 
 // ============ MIDDLEWARE XÁC THỰC ============
